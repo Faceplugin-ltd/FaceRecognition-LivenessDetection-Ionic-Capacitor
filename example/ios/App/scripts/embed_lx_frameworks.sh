@@ -40,22 +40,11 @@ copy_xc() {
   copy_fw "$from"
 }
 
-copy_fw "$SRC_DIR/facerecognitionsdk.framework"
-if [ -d "$SRC_DIR/FacePluginSDK.xcframework" ]; then
-  copy_xc "$SRC_DIR/FacePluginSDK.xcframework"
-else
-  copy_fw "$SRC_DIR/FacePluginSDK.framework"
+if [ ! -d "$SRC_DIR/facerecognitionsdk.xcframework" ]; then
+  echo "error: missing $SRC_DIR/facerecognitionsdk.xcframework" >&2
+  exit 1
 fi
-if [ -d "$SRC_DIR/FacePlugin.xcframework" ]; then
-  copy_xc "$SRC_DIR/FacePlugin.xcframework"
-else
-  copy_fw "$SRC_DIR/FacePPlugin.framework"
-fi
-if [ -d "$SRC_DIR/FaceDetect.xcframework" ]; then
-  copy_xc "$SRC_DIR/FaceDetect.xcframework"
-else
-  copy_fw "$SRC_DIR/FaceDetect.framework"
-fi
+copy_xc "$SRC_DIR/facerecognitionsdk.xcframework"
 
 SIGN="${SRCROOT}/scripts/sign_nested_facerecognitionsdk.sh"
 if [ -f "$SIGN" ]; then

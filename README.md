@@ -96,19 +96,13 @@ The native binaries are too large for GitHub, so they are published on the **And
 
 **[Download from the iOS release](https://github.com/Faceplugin-ltd/FaceRecognition-LivenessDetection-iOS/releases/tag/latest)**
 
-Place them in `ios/Frameworks/`, device arm64 only:
+Place the engine in `ios/Frameworks/`, device arm64 only:
 
 ```text
-ios/Frameworks/
-├── facerecognitionsdk.framework
-├── FacePluginSDK.xcframework
-├── FacePlugin.xcframework
-└── FaceDetect.xcframework
+ios/Frameworks/facerecognitionsdk.xcframework
 ```
 
-Create the folders if they do not exist, and do **not** rename the files. Then run `npx cap sync ios`.
-
-> The `ios-arm64` slice inside `FacePlugin.xcframework` is called **`FacePPlugin.framework`** — double **P**, and that is not a typo. The podspec links `-framework FacePPlugin` while its search path points at `FacePlugin.xcframework/ios-arm64`. Keep both spellings as they are; renaming either breaks the link step.
+Create the folder if it does not exist, and do **not** rename the engine. Then run `npx cap sync ios`.
 
 ## Run the demo
 

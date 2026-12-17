@@ -1,6 +1,6 @@
 #!/bin/bash
 # Re-sign Face Recognition frameworks copied into the app (device installs).
-# Drive binaries keep a vendor signature that iOS rejects as 0xe8008014
+# The copied engine keeps a signature that iOS rejects as 0xe8008014
 # unless we sign them with the same identity as the host app.
 set -euo pipefail
 
@@ -39,7 +39,7 @@ sign_one() {
 }
 
 signed=0
-for name in facerecognitionsdk FacePluginSDK FacePPlugin FaceDetect; do
+for name in facerecognitionsdk; do
   fw="${DEST}/${name}.framework"
   if [ -d "${fw}" ]; then
     sign_one "${fw}"

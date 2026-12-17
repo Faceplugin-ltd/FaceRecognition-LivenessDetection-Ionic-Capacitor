@@ -22,8 +22,7 @@ Pod::Spec.new do |s|
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
     'CLANG_CXX_LANGUAGE_STANDARD' => 'c++17',
-    # Top-level copies (preferred) plus xcframework ios-arm64 slices as fallback.
-    'FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]' => '$(inherited) "$(PODS_TARGET_SRCROOT)/ios/Frameworks" "$(PODS_TARGET_SRCROOT)/ios/Frameworks/FacePluginSDK.xcframework/ios-arm64" "$(PODS_TARGET_SRCROOT)/ios/Frameworks/FacePlugin.xcframework/ios-arm64" "$(PODS_TARGET_SRCROOT)/ios/Frameworks/FaceDetect.xcframework/ios-arm64"',
-    'OTHER_LDFLAGS[sdk=iphoneos*]' => '$(inherited) -framework facerecognitionsdk -framework FacePluginSDK -framework FacePPlugin -framework FaceDetect -framework UniformTypeIdentifiers -lc++',
+    'FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]' => '$(inherited) "$(PODS_TARGET_SRCROOT)/ios/Frameworks/facerecognitionsdk.xcframework/ios-arm64"',
+    'OTHER_LDFLAGS[sdk=iphoneos*]' => '$(inherited) -framework facerecognitionsdk -framework UniformTypeIdentifiers -lc++',
   }
 end

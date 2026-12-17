@@ -1,11 +1,7 @@
 # ios/Frameworks — same runtimes as Face-Recognition-LivenessDetection-iOS
 
 ```text
-ios/Frameworks/
-├── facerecognitionsdk.framework
-├── FacePluginSDK.xcframework
-├── FacePlugin.xcframework
-└── FaceDetect.xcframework
+ios/Frameworks/facerecognitionsdk.xcframework
 ```
 
 Copy from the iOS app repository. Device arm64 only. Then `npx cap sync ios`.
